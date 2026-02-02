@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bannari Amman College Events</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h1>Bannari Amman College</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#">Admissions</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="event-search" placeholder="Search events...">
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <h2>Upcoming Campus Events</h2>
+            <p>Discover what's happening at Bannari Amman College</p>
+        </section>
+
+        <section class="controls-section">
+            <div class="filter-group">
+                <div class="select-wrapper">
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Workshops">Workshops</option>
+                        <option value="Guest Lectures">Guest Lectures</option>
+                        <option value="Arts">Arts & Culture</option>
+                        <option value="Social">Social</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+                <div class="date-filter-wrapper">
+                    <select id="date-filter">
+                        <option value="all">Any Date</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                    <i class="fa-solid fa-calendar"></i>
+                </div>
+
+                <div id="custom-date-inputs" class="hidden">
+                    <input type="date" id="start-date">
+                    <span>to</span>
+                    <input type="date" id="end-date">
+                </div>
+            </div>
+        </section>
+
+        <section class="events-container">
+            <div id="events-grid" class="events-grid">
+                <!-- Events will be dynamically injected here -->
+            </div>
+            <div id="no-results" class="no-results hidden">
+                <i class="fa-regular fa-calendar-xmark"></i>
+                <p>No events found matching your criteria.</p>
+            </div>
+        </section>
+
+        <section class="pagination-section">
+            <button id="prev-btn" disabled><i class="fa-solid fa-chevron-left"></i> Previous</button>
+            <span id="page-info">Page 1 of 1</span>
+            <button id="next-btn" disabled>Next <i class="fa-solid fa-chevron-right"></i></button>
+        </section>
+    </main>
+
+    <!-- Event Details Modal -->
+    <div id="event-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <span class="modal-category" id="modal-category">Category</span>
+                <h2 id="modal-title">Event Title</h2>
+                <div class="modal-meta">
+                    <span id="modal-date"><i class="fa-regular fa-calendar"></i> Date</span>
+                    <span id="modal-location"><i class="fa-solid fa-location-dot"></i> Location</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <p id="modal-description">Description goes here...</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="modal-register">Register Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
